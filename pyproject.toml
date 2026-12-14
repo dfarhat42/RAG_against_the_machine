@@ -1,0 +1,34 @@
+[project]
+name = "rag-against-the-machine"
+version = "0.1.0"
+description = "Retrieval-Augmented Generation over the vLLM codebase"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.5",
+    "fire>=0.5",
+    "tqdm>=4.66",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    # Qwen3 needs transformers >= 4.51
+    "transformers>=4.51",
+    "torch>=2.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "flake8>=7.0",
+    "mypy>=1.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+norecursedirs = ["data", ".venv", ".git", "__pycache__"]
+
+[tool.mypy]
+exclude = ["^data/", "^\\.venv/"]
